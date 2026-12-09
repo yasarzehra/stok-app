@@ -31,7 +31,7 @@ if (require.main === module) {
     console.error('APP_PORT is not set. Copy .env.example to .env and try again.');
     process.exit(1);
   }
-  app.listen(port, '127.0.0.1', () => {
+  app.listen(port, process.env.APP_HOST || '127.0.0.1', () => {
     console.log(`stok-app (${env}) listening on http://localhost:${port}`);
   });
 }
